@@ -12,7 +12,7 @@ function vial(perfume) {
 function tile(p) {
   const href = `product.html?id=${encodeURIComponent(p.id)}`;
   const vol = Math.min(...Object.keys(p.prices).map(Number));
-  return `<article class="card"><a href="${href}" aria-label="Карточка ${safe(p.name)}"><div class="product-art" style="--tone:${p.color}55">${p.mark?`<span class="product-mark">${safe(p.mark)}</span>`:''}${vial(p)}</div></a><div class="card-body"><span class="brand">${safe(p.brand)}</span><a class="name" href="${href}">${safe(p.name)}</a><div class="card-bottom"><span>от ${cash(p.prices[vol])} · ${vol} мл</span><a class="circle-link" href="${href}" aria-label="Подробнее о ${safe(p.name)}">↗</a></div></div></article>`;
+  return `<article class="card"><a href="${href}" aria-label="Карточка ${safe(p.name)}"><div class="product-art" style="--tone:${p.color}55">${p.mark?`<span class="product-mark">${safe(p.mark)}</span>`:''}${p.soldOut?'<span class="stock-badge">Нет в наличии</span>':''}${vial(p)}</div></a><div class="card-body"><span class="brand">${safe(p.brand)}</span><a class="name" href="${href}">${safe(p.name)}</a><div class="card-bottom"><span>от ${cash(p.prices[vol])} · ${vol} мл</span><a class="circle-link" href="${href}" aria-label="Подробнее о ${safe(p.name)}">↗</a></div></div></article>`;
 }
 
 function getCart(){try {const c=JSON.parse(localStorage.getItem('noir-scent-cart')||'[]');return Array.isArray(c)?c.filter(x=>findPerfume(x.id)&&findPerfume(x.id).prices[x.size]&&Number.isInteger(x.qty)&&x.qty>0):[]}catch{return []}}
