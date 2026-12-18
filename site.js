@@ -5,8 +5,9 @@ const cash = n => `${Number(n).toFixed(0)} BYN`;
 const findPerfume = id => PERFUMES.find(p => p.id === id);
 const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function vial(perfume) {
-  return `<div class="vial" style="--liquid:${perfume.color}" aria-hidden="true"><span class="top"></span><span class="collar"></span><span class="body"></span><span class="label"><b>EAU DE PARFUM</b><small>SCENT ATELIER</small></span></div>`;
+  return <img class="vial-photo" src="photos/${perfume.id}.jpg" alt="${perfume.name}" aria-hidden="true"/>;
 }
+
 function tile(p) {
   const href = `product.html?id=${encodeURIComponent(p.id)}`;
   return `<article class="card"><a href="${href}" aria-label="Карточка ${safe(p.name)}"><div class="product-art" style="--tone:${p.color}55">${p.mark?`<span class="product-mark">${safe(p.mark)}</span>`:''}${vial(p)}</div></a><div class="card-body"><span class="brand">${safe(p.brand)}</span><a class="name" href="${href}">${safe(p.name)}</a><div class="card-bottom"><span>от ${cash(p.prices[2])} · 2 мл</span><a class="circle-link" href="${href}" aria-label="Подробнее о ${safe(p.name)}">↗</a></div></div></article>`;
