@@ -5,8 +5,9 @@ const cash = n => `${Number(n).toFixed(0)} BYN`;
 const findPerfume = id => PERFUMES.find(p => p.id === id);
 const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function vial(perfume) {
-  return <img class="vial-photo" src="photos/${perfume.id}.jpg" alt="${perfume.name}" aria-hidden="true"/>;
+  return `<img class="vial-photo" src="photos/${perfume.id}.jpg" alt="${perfume.name}">`;
 }
+
 
 function tile(p) {
   const href = `product.html?id=${encodeURIComponent(p.id)}`;
