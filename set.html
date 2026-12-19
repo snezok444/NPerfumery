@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сборка набора | SCENT ATELIER</title>
+<style>
+:root{--bg:#f2ede4;--ink:#1d1a17;--muted:#6f6a64;--accent:#8a1e1e;--card:#faf7f1;--line:#e2dbcf}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "PT Sans",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+nav a{margin-left:22px;color:var(--muted);text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.14em}
+nav a.on{color:var(--accent)}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:13px;font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,46px);margin:10px 0 14px}
+.hero{padding:44px 0 10px;max-width:620px}
+.hero p{color:var(--muted);font-size:16px}
+.slots{display:flex;flex-direction:column;gap:14px;padding:28px 0 8px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.slot .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.slot .lab b{font-family:Georgia,serif;font-weight:400;font-size:16px}
+.slot .lab a{font-size:13px;color:var(--accent);text-decoration:none}
+.slot .lab a:hover{text-decoration:underline}
+select{width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:15px/1.4 "PT Sans",Arial,sans-serif}
+select:focus{outline:2px solid var(--accent);outline-offset:2px}
+.summary{margin:24px 0 8px;padding-top:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+.total b{font-family:Georgia,serif;font-weight:400;font-size:26px}
+.actions{padding:20px 0 10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:13px;padding:15px 26px;border-radius:4px;border:0;cursor:pointer}
+.btn:hover{background:#6f1616}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ghost{color:var(--muted);text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.msg{font-size:14px;color:#2e5b2e;min-height:20px;padding-bottom:8px}
+.subtext{color:var(--muted);font-size:13px;padding-bottom:60px;max-width:560px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="index.html">NP</a><nav><a href="catalog.html">Каталог</a><a class="on" href="sets.html">Наборы</a></nav></div></header>
+<div class="wrap">
+  <section class="hero">
+    <span class="eyebrow" id="crumb">Набор</span>
+    <h1>Соберите свой набор</h1>
+    <p>Выберите по одному аромату в каждый слот. Один и тот же аромат нельзя добавить дважды.</p>
+  </section>
+  <div class="slots" id="slots"></div>
+  <div class="summary">
+    <div class="total"><span>Итого</span><b id="total">—</b></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="addBtn" type="button">Добавить набор в корзину</button>
+    <a class="ghost" href="sets.html">← изменить размер набора</a>
+  </div>
+  <p class="msg" id="msg"></p>
+  <p class="subtext">Отливанты разливаются в отдельные атомайзеры, объём в наборе — 3 мл. Цены и наличие берутся из каталога автоматически.</p>
+</div>
+<footer><div class="wrap">SCENT ATELIER · парфюмерия на розлив</div></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  let count=parseInt(params.get('count'),10);
+  if([2,3,4,5].indexOf(count)<0)count=3;
+  document.getElementById('crumb').textContent='Набор из '+count+' ароматов';
+  const P=(typeof PERFUMES!=='undefined')?PERFUMES:[];
+  const esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  function volOf(p){const ks=Object.keys(p.prices||{}).map(Number).sort(function(a,b){return a-b});return ks.indexOf(3)>-1?3:ks[0]}
+  function priceOf(p){return (p.prices&&(p.prices[volOf(p)]||0))||0}
+  const money=function(v){return (typeof cash==='function')?cash(v):v+' BYN'};
+  const slotsEl=document.getElementById('slots');
+  const avail=P.filter(function(p){return !p.soldOut});
+  const options=function(own){return P.map(function(p){
+    const dis=p.soldOut?' disabled':'';
+    const sel=p.id===own?' selected':'';
+    const tag=p.soldOut?' — нет в наличии':'';
+    return '<option value="'+esc(p.id)+'"'+dis+sel+'>'+esc(p.brand+' — '+p.name+' ('+volOf(p)+' мл · '+money(priceOf(p))+')'+tag)+'</option>';
+  }).join('')};
+  const slots=[],prev=[];
+  const taken={};
+  for(let i=0;i<count;i++){
+    const row=document.createElement('div');row.className='slot';
+    row.innerHTML='<div class="lab"><b>Аромат '+(i+1)+'</b><a id="link'+i+'" href="#" hidden>страница аромата →</a></div><select id="sel'+i+'" aria-label="Аромат '+(i+1)+'"><option value="">Выберите аромат…</option></select>';
+    slotsEl.appendChild(row);
+    const sel=row.querySelector('select');
+    sel.innerHTML=options('');
+    const free=avail.filter(function(p){return !taken[p.id]})[0];
+    if(free){sel.value=free.id;taken[free.id]=true;prev[i]=free.id}
+    sel.addEventListener('change',function(){
+      const v=sel.value;
+      if(v){
+        const clash=slots.some(function(s){return s!==sel&&s.value===v});
+        if(clash){sel.value=prev[i]||'';
+          document.getElementById('msg').textContent='Этот аромат уже есть в наборе — выберите другой.';
+        }
+      }
+      prev[i]=sel.value;
+      refresh();
+    });
+    slots.push(sel);
+  }
+  function find(id){return P.filter(function(p){return p.id===id})[0]}
+  function refresh(){
+    const ch=slots.map(function(s){return s.value});
+    slots.forEach(function(s){
+      const own=s.value;
+      [].forEach.call(s.options,function(o){
+        if(!o.value)return;
+        const p=find(o.value);
+        const dup=ch.indexOf(o.value)>-1&&o.value!==own;
+        o.disabled=!!(p&&p.soldOut)||dup;
+      });
+    });
+    let total=0,ok=true;
+    ch.forEach(function(id,i){
+      const link=document.getElementById('link'+i);
+      if(!id){ok=false;link.hidden=true;return}
+      const p=find(id);if(!p){ok=false;link.hidden=true;return}
+      total+=priceOf(p);
+      link.hidden=false;link.href='product.html?id='+encodeURIComponent(p.id);
+    });
+    document.getElementById('total').textContent=ok?money(total):'—';
+    document.getElementById('addBtn').disabled=!ok||total<=0;
+  }
+  document.getElementById('addBtn').addEventListener('click',function(){
+    const items=slots.map(function(s){const p=find(s.value);return p?{id:p.id,size:String(volOf(p)),qty:1}:null}).filter(Boolean);
+    let msg='';
+    try{
+      const cart=getCart();
+      items.forEach(function(it){const ex=cart.filter(function(x){return x.id===it.id&&String(x.size)===it.size})[0];if(ex)ex.qty++;else cart.push(it)});
+      saveCart(cart);
+      if(typeof setDrawer==='function')setDrawer(true);
+      msg='Набор добавлен в корзину.';
+    }catch(e){
+      try{localStorage.setItem('sa_set_items',JSON.stringify(items))}catch(e2){}
+      msg='Набор собран. Корзина недоступна — проверьте подключение site.js.';
+    }
+    document.getElementById('msg').textContent=msg;
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
