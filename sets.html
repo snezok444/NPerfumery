@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наборы | NICK PERFUMERY</title>
+<style>
+:root{--bg:#f2ede4;--ink:#1c1a17;--red:#8b1d2c;--muted:#6b655d;--line:#ddd5c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Helvetica Neue',Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+.np-header{display:flex;align-items:center;gap:24px;padding:16px 24px;border-bottom:1px solid var(--line);position:relative;background:var(--bg)}
+.np-logo img{height:34px;display:block}
+.np-nav{margin-left:auto;display:flex;gap:24px}
+.np-nav a{text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#3f3a34}
+.np-nav a.active{color:var(--red)}
+.np-header-actions{display:flex;align-items:center;gap:12px}
+.np-burger{display:none;background:none;border:0;font-size:20px;cursor:pointer;padding:6px}
+.np-cart-pill{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;position:relative;cursor:pointer}
+.np-cart-count{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@media(max-width:640px){.np-header{flex-wrap:wrap;gap:12px}.np-nav{display:none;order:3;width:100%;flex-direction:column;gap:12px;padding:12px 0}.np-nav.open{display:flex}.np-burger{display:block}}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--red);margin:0 0 8px}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(30px,6vw,46px);margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:640px}
+.np-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.np-tabs a{text-decoration:none;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#3f3a34;background:#fffdf8}
+.np-tabs a.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.np-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.np-card{background:#fffdf8;border:1px solid #e2dacb;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.np-card h2{font-family:Georgia,serif;font-weight:500;font-size:24px;margin:0}
+.np-card p{color:var(--muted);font-size:14px;margin:0;flex:1}
+.np-price{font-size:20px}
+.np-price s{color:#9a938a;margin-right:10px;font-size:15px}
+.np-price .vol{color:#9a938a;font-size:13px;margin-left:8px}
+.np-btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:13px 22px;letter-spacing:.12em;text-transform:uppercase;font-size:12px;cursor:pointer;text-align:center;text-decoration:none}
+.np-btn:active{transform:translateY(1px)}
+.np-note{color:var(--muted);font-size:13px;margin-top:24px}
+/* Корзина */
+.np-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.np-overlay.open{opacity:1;pointer-events:auto}
+.np-drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;padding:24px;overflow-y:auto;border-left:1px solid var(--line)}
+.np-drawer.open{transform:none}
+.np-drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+.np-drawer-head h2{font-family:Georgia,serif;font-weight:500;font-size:26px;margin:0}
+#closeCart{background:none;border:0;font-size:22px;cursor:pointer}
+.cart-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cart-chip{width:72px;height:88px;border-radius:10px;background:var(--tone,#fff);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cart-chip img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.cart-info{flex:1;min-width:0}
+.cart-name{font-family:Georgia,serif;font-size:19px}
+.cart-info p{margin:4px 0 0}
+.quantity{display:flex;align-items:center;gap:10px;margin-top:10px}
+.quantity button{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;cursor:pointer;font-size:15px}
+.quantity .remove{width:auto;background:none;border:0;text-decoration:underline;color:#3f3a34;padding:0;font-size:13px}
+.np-drawer-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.np-total-row{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin-bottom:14px}
+.np-total-row strong{font-family:Georgia,serif;font-size:28px;font-weight:500}
+#copyOrder{width:100%}
+#copyOrder:disabled{opacity:.45;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header class="np-header">
+  <a class="np-logo" href="index.html"><img src="logo.png" alt="NICK PERFUMERY" onerror="this.outerHTML='<span style=\'font-family:Georgia,serif;font-size:30px\'>NP</span>'"></a>
+  <nav id="mainNav" class="np-nav">
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="sets.html" class="active">Наборы</a>
+  </nav>
+  <div class="np-header-actions">
+    <button class="np-burger" id="menuToggle" aria-label="Меню">☰</button>
+    <button class="np-cart-pill" id="openCart">Корзина<span class="np-cart-count" id="cartCounter">0</span></button>
+  </div>
+</header>
+
+<div class="np-overlay" id="cartOverlay"></div>
+<aside class="np-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="np-drawer-head"><h2>Ваша корзина</h2><button id="closeCart" aria-label="Закрыть">×</button></div>
+  <div id="cartContents"></div>
+  <div class="np-drawer-foot">
+    <div class="np-total-row"><span>Итого</span><strong id="cartTotal">0 BYN</strong></div>
+    <button class="np-btn" id="copyOrder" disabled>Скопировать заказ ↗</button>
+  </div>
+</aside>
+
+<main class="wrap">
+  <p class="eyebrow">Готовые подборки</p>
+  <h1>Наборы отливантов</h1>
+  <p class="lead">Выберите объём, затем размер набора — состав соберёте сами на следующей странице. Скидка на наборы уже учтена в ценах.</p>
+  <nav class="np-tabs" id="volTabs">
+    <a href="sets.html?v=3">3 мл</a>
+    <a href="sets.html?v=5">5 мл</a>
+    <a href="sets.html?v=10">10 мл</a>
+  </nav>
+  <div class="np-cards" id="setCards"></div>
+  <p class="np-note">Цены «от» — самая дешёвая комбинация из доступных ароматов. Итоговая цена зависит от выбранных ароматов. При удалении позиции из набора в корзине скидка набора отменяется.</p>
+</main>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+const vol=[3,5,10].includes(Number(new URLSearchParams(location.search).get('v')))?Number(new URLSearchParams(location.search).get('v')):3;
+document.querySelectorAll('#volTabs a').forEach(a=>{a.classList.toggle('active',Number(new URL(a.href).searchParams.get('v'))===vol)});
+const pool=()=>PERFUMES.filter(p=>!p.soldOut&&p.prices[vol]&&p.prices[vol]>0);
+function cheapestSum(n){return pool().map(p=>p.prices[vol]).sort((a,b)=>a-b).slice(0,n).reduce((s,x)=>s+x,0)}
+const descriptions={2:'Для знакомства: два отливанта на выбор — и вечер решён.',3:'Классика наборов: три композиции под разное настроение.',4:'Четыре отливанта — неделя экспериментов без повторов.',5:'Полная свобода: пять ароматов, чтобы найти свой.'};
+by('#setCards').innerHTML=[2,3,4,5].map(n=>{
+  const base=cheapestSum(n);
+  const fin=Math.round(base*(100-SET_DISCOUNT)/100);
+  return `<div class="np-card"><h2>Набор из ${n} ароматов</h2><p>${descriptions[n]}</p><div class="np-price"><s>${cash(base)}</s>${cash(fin)}<span class="vol">· ${vol} мл</span></div><a class="np-btn" href="set.html?v=${vol}&n=${n}">Собрать набор</a></div>`;
+}).join('');
+</script>
+</body>
+</html>
