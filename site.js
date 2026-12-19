@@ -11,7 +11,7 @@ const SET_DISCOUNTS = { 2: 10, 3: 10, 4: 10, 5: 10 }; // <<< размер наб
 // откроет бота со ссылкой, в которой зашита вся корзина.
 // ВАЖНО: порядок ароматов в data.js менять нельзя — в ссылку зашиты индексы.
 // Новые ароматы добавляйте только в конец списка data.js.
-const BOT_USERNAME = 'NickPerfBot';
+const BOT_USERNAME = 'nparfbot';
 
 const by = (selector, scope=document) => scope.querySelector(selector);
 const all = (selector, scope=document) => [...scope.querySelectorAll(selector)];
