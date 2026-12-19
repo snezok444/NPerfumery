@@ -4,7 +4,7 @@
 // и одинакова для любого объёма (3, 5 и 10 мл).
 // Меняйте проценты ниже — они применятся на ВСЕХ страницах сайта:
 // на страницах наборов и в корзине, где бы она ни открывалась.
-const SET_DISCOUNTS = { 2: 5, 3: 10, 4: 15, 5: 20 }; // <<< размер набора → скидка в процентах
+const SET_DISCOUNTS = { 2: 10, 3: 10, 4: 10, 5: 10 }; // <<< размер набора → скидка в процентах
 
 const by = (selector, scope=document) => scope.querySelector(selector);
 const all = (selector, scope=document) => [...scope.querySelectorAll(selector)];
