@@ -2,7 +2,7 @@
 // ===================== СКИДКА НА НАБОРЫ =====================
 // Меняйте число ниже — скидка применится ко всем наборам
 // на ВСЕХ страницах сайта (корзина считает её здесь).
-const SET_DISCOUNT = 15; // проценты, 0–90
+const SET_DISCOUNT = 5; // проценты, 0–90
 
 const by = (selector, scope=document) => scope.querySelector(selector);
 const all = (selector, scope=document) => [...scope.querySelectorAll(selector)];
