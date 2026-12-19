@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Наборы отливантов | NICK PERFUMERY</title><link rel="stylesheet" href="style.css"><style>
+.sets-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.set-num{font-family:var(--display);font-size:110px;line-height:1;letter-spacing:-.04em;position:relative;z-index:1}
+.set-count{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#887d76;font-weight:700;margin-top:6px;position:relative;z-index:1}
+.set-art{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.old-price{text-decoration:line-through;color:#9a938a;margin-right:8px}
+.volume-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line)}
+.ladder{font-size:12px;color:var(--muted);margin:0 0 34px;max-width:560px;line-height:1.9}
+.ladder b{color:var(--wine)}
+@media(max-width:900px){.sets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sets-grid{grid-template-columns:1fr}.set-num{font-size:88px}}
+</style></head><body>
+<header class="header shell"><a class="logo-placeholder" href="index.html"><img src="logo.png" alt="Логотип" width="40"></a><nav class="nav" id="mainNav" aria-label="Основное меню"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="sets.html">Наборы</a><a href="index.html#about">О нас</a></nav><div class="header-tools"><button class="tool mobile-menu" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button><button class="tool" id="openCart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="counter" id="cartCounter">0</span></button></div></header>
+<main>
+<section class="page-head shell"><span class="eyebrow">Готовые подборки</span><h1>Наборы отливантов</h1><p>Выберите объём, затем размер набора — состав соберёте сами на следующей странице. Чем больше отливантов в наборе, тем больше скидка.</p>
+<div class="volume-tabs" id="volumeTabs"></div>
+<p class="ladder" id="ladder"></p></section>
+<section class="catalog-section shell"><div class="sets-grid" id="setsGrid"></div></section>
+</main>
+<footer class="footer"><div class="shell"><div class="footer-main"><div><h3>Запоминайтесь<br>своим ароматом.</h3><p>Парфюмерия на розлив. Просто и красиво.</p></div><div class="footer-links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="sets.html">Наборы</a><a href="index.html#about">О нас</a></div></div><div class="footer-last"><span>© NICK PERFUMERY · Демонстрационный сайт</span><span>Цены и ассортимент носят информационный характер. Не является продажей товаров и услуг.</span></div></div></footer>
+<div class="overlay" id="cartOverlay"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" role="dialog" aria-modal="true" aria-hidden="true"><div class="cart-head"><h2>Ваша корзина</h2><button type="button" class="tool" id="closeCart" aria-label="Закрыть корзину">✕</button></div><div class="cart-list" id="cartContents"></div><div class="cart-foot"><div class="cart-total"><span>Итого</span><strong class="total-price" id="cartTotal">0 BYN</strong></div><button type="button" class="button" id="copyOrder">Скопировать заказ ↗</button><p>Покупка и оплата не подключены. Можно скопировать состав заказа и отправить продавцу.</p></div></aside>
+<script src="data.js"></script><script src="site.js"></script><script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  let vol=parseInt(params.get('v'),10); if([3,5,10].indexOf(vol)<0)vol=3;
+  const by=function(s){return document.querySelector(s)};
+  const words={2:'отливанта',3:'отливанта',4:'отливанта',5:'отливантов'};
+  const names={2:'Набор из двух',3:'Набор из трёх',4:'Набор из четырёх',5:'Набор из пяти'};
+  const texts={2:'Для знакомства: две композиции на выбор — и вечер решён.',3:'Классика наборов: три композиции под разное настроение.',4:'Четыре отливанта — неделя экспериментов без повторов.',5:'Полная свобода: пять ароматов, чтобы найти свой.'};
+  const DSC=(typeof SET_DISCOUNTS!=='undefined')?SET_DISCOUNTS:{2:5,3:10,4:15,5:20};
+  const money=(typeof cash==='function')?v=>cash(v):v=>Number(v).toFixed(0)+' BYN';
+
+  // Вкладки объёмов
+  by('#volumeTabs').innerHTML=[3,5,10].map(v=>'<a class="filter'+(v===vol?' active':'')+'" href="sets.html?v='+v+'">'+v+' мл</a>').join('');
+
+  // Лестница скидок
+  by('#ladder').innerHTML='Скидка набора зависит только от количества отливантов: 2 — '+DSC[2]+'%, 3 — '+DSC[3]+'%, 4 — '+DSC[4]+'%, 5 — '+DSC[5]+'%. <b>Объём на скидку не влияет</b> — проценты одинаковы для 3, 5 и 10 мл.';
+
+  // Самые дешёвые доступные ароматы в выбранном объёме
+  const P=(typeof PERFUMES!=='undefined')?PERFUMES:[];
+  const priced=P.filter(p=>p.prices&&p.prices[vol]&&!p.soldOut);
+  const cheap=priced.map(p=>p.prices[vol]).sort((a,b)=>a-b);
+  function from(n){const part=cheap.slice(0,n);return part.length===n?part.reduce((a,b)=>a+b,0):null}
+  const tone=priced.length?priced.map(p=>p.color).sort().slice(-1)[0]:'#b7a184';
+
+  by('#setsGrid').innerHTML=[2,3,4,5].map(n=>{
+    const f=from(n),disc=DSC[n]||0;
+    const fin=(f!==null&&disc)?Math.round(f*(100-disc)/100):null;
+    const href='set.html?count='+n+'&v='+vol;
+    const price=(f!==null)
+      ? (disc?'<s class="old-price">'+money(f)+'</s>'+money(fin):money(f))
+      : 'Цена — после выбора состава';
+    return '<article class="card"><a href="'+href+'" aria-label="Собрать '+names[n].toLowerCase()+' отливантов"><div class="product-art set-art" style="--tone:'+tone+'55">'+(disc?'<span class="product-mark">скидка '+disc+'%</span>':'')+'<span class="set-num">×'+n+'</span><span class="set-count">'+words[n]+' · '+vol+' мл</span></div></a><div class="card-body"><span class="brand">'+names[n]+' ароматов</span><p class="ladder" style="margin:8px 0 13px">'+texts[n]+'</p><div class="card-bottom"><span>'+price+'</span><a class="circle-link" href="'+href+'" aria-label="Собрать набор">↗</a></div></div></article>';
+  }).join('');
+})();
+</script></body></html>
