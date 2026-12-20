@@ -227,9 +227,9 @@ function initCatalog(){const target=by('#catalogGrid');if(!target)return;let fam
 
 // ---------- Страница аксессуаров ----------
 function initAccessories(){
-  const grid=by('#accessoryGrid');
+  const grid=by('#accGrid')||by('#accessoryGrid');
   if(!grid||typeof ACCESSORIES==='undefined')return;
-  const search=by('#accSearch'),sort=by('#accSort');
+  const search=by('#accSearch'),sort=by('#catalogSort')||by('#accSort');
   const draw=()=>{
     let list=[...ACCESSORIES];
     if(search){const q=search.value.toLocaleLowerCase('ru').trim();if(q)list=list.filter(a=>[a.id,a.name,a.description].join(' ').toLocaleLowerCase('ru').includes(q));}
