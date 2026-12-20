@@ -69,5 +69,22 @@ h1,h2,h3,.name,.price,.cart-name,.total-price{font-family:var(--display);font-we
 button[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
 .stock-badge{position:absolute;top:16px;right:16px;z-index:2;background:#6b6b6bcc;color:#fff;padding:8px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
-.hero-visual,.editorial-art{overflow:hidden}
-.banner{width:100%;height:100%;object-fit:cover;display:block}
+.carousel{
+    position:absolute;
+    inset:0;
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+}
+.carousel::-webkit-scrollbar{display:none}
+.carousel .banner{
+    flex:0 0 100%;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    scroll-snap-align:start;
+}
+.hero-visual:before{z-index:2;pointer-events:none}
