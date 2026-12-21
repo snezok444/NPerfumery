@@ -1,0 +1,59 @@
+/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ NICK PERFUMERY ===== */
+/* Подключается строкой <link rel="stylesheet" href="new-year.css"> ПОСЛЕ style.css.
+   Убрать праздник = удалить эту строку со страниц (и сам файл). */
+
+:root{--gold:#b98a3e;--gold-light:#e7c884}
+
+/* Золотая гирлянда-линия под шапкой */
+.header{position:relative}
+.header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--gold) 15%,var(--gold-light) 30%,var(--wine) 50%,var(--gold-light) 70%,var(--gold) 85%,transparent 100%);
+  pointer-events:none}
+
+/* Бирка «с наступающим» в шапке */
+.xmas-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:999px;
+  padding:6px 12px;white-space:nowrap}
+@media(max-width:767px){.xmas-tag{display:none}}
+
+/* Снежинка у красных надзаголовков */
+.eyebrow::before{content:'\2744 ';color:var(--gold);margin-right:4px}
+
+/* Праздничный отлив на круглых кнопках и счётчике корзины */
+.tool{transition:box-shadow .3s}
+.tool:hover{box-shadow:0 0 0 2px var(--gold-light) inset}
+.counter{background:var(--gold);border-color:var(--gold)}
+
+/* Тёплый градиент на основных кнопках */
+.button{background:linear-gradient(135deg,var(--wine) 0%,#8c1020 55%,#7a0d1b 100%)}
+.button:hover{background:linear-gradient(135deg,#8c1020 0%,var(--wine) 45%,#9a1420 100%)}
+
+/* Падающие снежинки — нарисованы на CSS: шесть лучей, золотое кольцо, ядро */
+.xmas-snow::before,.xmas-snow::after{content:'';position:absolute;top:-70px;border-radius:50%;
+  background:
+    radial-gradient(circle,#fffdf6 0 .07em,rgba(255,253,246,0) .1em),
+    radial-gradient(circle,rgba(231,200,132,0) 0 .27em,var(--gold-light) .3em .33em,rgba(231,200,132,0) .36em),
+    repeating-conic-gradient(from 3.5deg,#fffdf6 0 3.4deg,rgba(255,253,246,0) 3.4deg 60deg),
+    repeating-conic-gradient(from 1.5deg,#7a0d1b 0 7deg,rgba(122,13,27,0) 7deg 60deg);
+  filter:drop-shadow(0 0 6px rgba(185,138,62,.9)) drop-shadow(0 0 20px rgba(231,200,132,.5));
+  will-change:transform}
+.xmas-snow::before{left:9%;font-size:58px;opacity:.95;animation:snowfall1 15s linear infinite}
+.xmas-snow::after{left:77%;font-size:42px;opacity:.85;animation:snowfall2 22s linear infinite}
+@keyframes snowfall1{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(115vh) rotate(340deg)}}
+@keyframes snowfall2{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(115vh) rotate(-300deg)}}
+
+/* Россыпь светящихся золотых искр — фон слоя, три слоя с разной скоростью.
+   Смещение за цикл кратно высоте плитки, поэтому падение бесшовное. */
+.xmas-snow{
+  background-image:
+    radial-gradient(circle, rgba(231,200,132,.95) 0 3px, rgba(231,200,132,.35) 4px, transparent 5px),
+    radial-gradient(circle, rgba(185,138,62,.9) 0 3.5px, rgba(185,138,62,.3) 5px, transparent 6px),
+    radial-gradient(circle, rgba(255,251,235,.9) 0 2.5px, rgba(255,251,235,.3) 3.5px, transparent 5px);
+  background-size:560px 560px, 780px 780px, 980px 980px;
+  animation:xmasSparks 14s linear infinite}
+@keyframes xmasSparks{
+  0%{background-position:0 0,0 0,0 0}
+  100%{background-position:0 560px,0 780px,0 980px}}
+@media(prefers-reduced-motion:reduce){
+  .xmas-snow::before,.xmas-snow::after{animation:none;top:10%}
+  .xmas-snow{animation:none}}
