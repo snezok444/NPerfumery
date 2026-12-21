@@ -1,0 +1,45 @@
+/* ===== НОВОГОДНЕЕ ОФОРМЛЕНИЕ NICK PERFUMERY ===== */
+/* Подключается строкой <link rel="stylesheet" href="new-year.css"> ПОСЛЕ style.css.
+   Убрать праздник = удалить эту строку со страниц (и сам файл). */
+
+:root{--gold:#b98a3e;--gold-light:#e7c884}
+
+/* Золотая гирлянда-линия под шапкой */
+.header{position:relative}
+.header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--gold) 15%,var(--gold-light) 30%,var(--wine) 50%,var(--gold-light) 70%,var(--gold) 85%,transparent 100%);
+  pointer-events:none}
+
+/* Бирка «с наступающим» в шапке */
+.xmas-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:30px;
+  padding:7px 13px;white-space:nowrap}
+@media(max-width:900px){.xmas-tag{display:none}}
+
+/* Снежинка у надзаголовков */
+.eyebrow::before{content:'❄\00a0'}
+
+/* Золотые акценты на кнопках и ссылках */
+.button{background:linear-gradient(135deg,#8b0d1a,#6e0a14 60%,#a01222);border-color:#6e0a14;
+  box-shadow:0 10px 26px rgba(139,13,26,.22)}
+.button:hover{background:linear-gradient(135deg,#0b0b0b,#262626);border-color:#0b0b0b}
+.arrow-link{border-bottom-color:var(--gold)}
+.circle-link{border-color:var(--gold)}
+.card:hover .circle-link{background:var(--gold);border-color:var(--gold)}
+.product-mark{border-color:var(--gold-light);box-shadow:0 2px 10px rgba(185,138,62,.25)}
+
+/* Падающие золотистые искры */
+.xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.xmas-snow::before,.xmas-snow::after{content:'';position:absolute;left:0;right:0;top:-100%;height:200%;
+  background-image:
+    radial-gradient(2.6px 2.6px at 22px 44px,rgba(185,138,62,.85),transparent 60%),
+    radial-gradient(2px 2px at 130px 160px,rgba(139,13,26,.5),transparent 60%),
+    radial-gradient(3px 3px at 240px 60px,rgba(231,200,132,.9),transparent 60%),
+    radial-gradient(1.8px 1.8px at 70px 260px,rgba(185,138,62,.7),transparent 60%),
+    radial-gradient(2.2px 2.2px at 300px 320px,rgba(139,13,26,.4),transparent 60%);
+  background-size:340px 400px;
+  animation:xmas-fall 11s linear infinite}
+.xmas-snow::after{background-size:230px 300px;animation-duration:17s;opacity:.55;margin-left:120px}
+@keyframes xmas-fall{from{transform:translateY(-50%)}to{transform:translateY(50%)}}
+
+@media(prefers-reduced-motion:reduce){.xmas-snow::before,.xmas-snow::after{animation:none}}
