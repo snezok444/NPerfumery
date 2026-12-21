@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Отзывы покупателей NICK PERFUMERY."><title>NICK PERFUMERY | Отзывы</title><link rel="stylesheet" href="style.css">
+<style>
+.reviews{padding:60px 0 80px}
+.reviews-head{margin-bottom:36px}
+.reviews-head .eyebrow{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a1420;margin-bottom:14px}
+.reviews-head h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0;font-weight:500}
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:768px){.review-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+.review-grid img{width:100%;height:auto;display:block;border-radius:10px;background:#efe9e0}
+</style></head>
+
+<body>
+<header class="header shell"><a class="logo-placeholder" href="index.html"><img src="logo.png" alt="Логотип" width="40"></a><nav class="nav" id="mainNav" aria-label="Основное меню"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="accessories.html">Аксессуары</a><a href="sets.html">Наборы</a><a href="index.html#about">О нас</a></nav><div class="header-tools"><button class="tool mobile-menu" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button><button class="tool" id="openCart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="counter" id="cartCounter">0</span></button></div></header>
+<main>
+<section class="reviews shell">
+    <div class="reviews-head">
+        <span class="eyebrow">Отзывы покупателей</span>
+        <h1>Что говорят<br><em>наши клиенты.</em></h1>
+    </div>
+    <div class="review-grid">
+        <img src="review-1.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-2.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-3.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-4.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-5.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-6.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-7.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+        <img src="review-8.jpg" alt="Отзыв клиента" loading="lazy" onerror="this.style.display='none'">
+    </div>
+</section>
+</main>
+<footer class="footer"><div class="shell"><div class="footer-main"><div><h3>Запоминайтесь<br>своим ароматом.</h3><p>Парфюмерия на розлив. Просто и красиво.</p></div><div class="footer-links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="accessories.html">Аксессуары</a><a href="sets.html">Наборы</a><a href="index.html#about">О нас</a></div></div><div class="footer-last"><span>© NICK PERFUMERY · Демонстрационный сайт</span><span>Цены и ассортимент носят информационный характер. Не является продажей товаров и услуг.</span></div></div></footer>
+<div class="overlay" id="cartOverlay"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" role="dialog" aria-modal="true" aria-hidden="true"><div class="cart-head"><h2>Ваша корзина</h2><button type="button" class="tool" id="closeCart" aria-label="Закрыть корзину">✕</button></div><div class="cart-list" id="cartContents"></div><div class="cart-foot"><div class="cart-total"><span>Итого</span><strong class="total-price" id="cartTotal">0 BYN</strong></div></div></aside>
+<script src="data.js"></script><script src="site.js"></script>
+</body></html>
