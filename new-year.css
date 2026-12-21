@@ -12,34 +12,43 @@
 
 /* Бирка «с наступающим» в шапке */
 .xmas-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:30px;
-  padding:7px 13px;white-space:nowrap}
-@media(max-width:900px){.xmas-tag{display:none}}
+  text-transform:uppercase;color:var(--wine);border:1px solid var(--gold);border-radius:999px;
+  padding:6px 12px;white-space:nowrap}
+@media(max-width:767px){.xmas-tag{display:none}}
 
-/* Снежинка у надзаголовков */
-.eyebrow::before{content:'❄\00a0'}
+/* Снежинка у красных надзаголовков */
+.eyebrow::before{content:'\2744 ';color:var(--gold);margin-right:4px}
 
-/* Золотые акценты на кнопках и ссылках */
-.button{background:linear-gradient(135deg,#8b0d1a,#6e0a14 60%,#a01222);border-color:#6e0a14;
-  box-shadow:0 10px 26px rgba(139,13,26,.22)}
-.button:hover{background:linear-gradient(135deg,#0b0b0b,#262626);border-color:#0b0b0b}
-.arrow-link{border-bottom-color:var(--gold)}
-.circle-link{border-color:var(--gold)}
-.card:hover .circle-link{background:var(--gold);border-color:var(--gold)}
-.product-mark{border-color:var(--gold-light);box-shadow:0 2px 10px rgba(185,138,62,.25)}
+/* Праздничный отлив на круглых кнопках и счётчике корзины */
+.tool{transition:box-shadow .3s}
+.tool:hover{box-shadow:0 0 0 2px var(--gold-light) inset}
+.counter{background:var(--gold);border-color:var(--gold)}
 
-/* Падающие золотистые искры */
-.xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.xmas-snow::before,.xmas-snow::after{content:'';position:absolute;left:0;right:0;top:-100%;height:200%;
+/* Тёплый градиент на основных кнопках */
+.button{background:linear-gradient(135deg,var(--wine) 0%,#8c1020 55%,#7a0d1b 100%)}
+.button:hover{background:linear-gradient(135deg,#8c1020 0%,var(--wine) 45%,#9a1420 100%)}
+
+/* Крупные падающие снежинки */
+.xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.xmas-snow::before,.xmas-snow::after{content:'\2744';position:absolute;top:-6%;color:var(--gold-light);
+  text-shadow:0 0 10px rgba(231,200,132,.9),0 0 22px rgba(185,138,62,.55)}
+.xmas-snow::before{left:6%;font-size:26px;opacity:.75;animation:snowfall1 8s linear infinite}
+.xmas-snow::after{left:76%;font-size:19px;opacity:.6;animation:snowfall2 12s linear infinite}
+@keyframes snowfall1{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(340deg)}}
+@keyframes snowfall2{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(-300deg)}}
+
+/* Россыпь светящихся золотых искр — фон слоя, три слоя с разной скоростью.
+   Смещение за цикл кратно высоте плитки, поэтому падение бесшовное. */
+.xmas-snow{
   background-image:
-    radial-gradient(2.6px 2.6px at 22px 44px,rgba(185,138,62,.85),transparent 60%),
-    radial-gradient(2px 2px at 130px 160px,rgba(139,13,26,.5),transparent 60%),
-    radial-gradient(3px 3px at 240px 60px,rgba(231,200,132,.9),transparent 60%),
-    radial-gradient(1.8px 1.8px at 70px 260px,rgba(185,138,62,.7),transparent 60%),
-    radial-gradient(2.2px 2.2px at 300px 320px,rgba(139,13,26,.4),transparent 60%);
-  background-size:340px 400px;
-  animation:xmas-fall 11s linear infinite}
-.xmas-snow::after{background-size:230px 300px;animation-duration:17s;opacity:.55;margin-left:120px}
-@keyframes xmas-fall{from{transform:translateY(-50%)}to{transform:translateY(50%)}}
-
-@media(prefers-reduced-motion:reduce){.xmas-snow::before,.xmas-snow::after{animation:none}}
+    radial-gradient(circle, rgba(231,200,132,.95) 0 3px, rgba(231,200,132,.35) 4px, transparent 5px),
+    radial-gradient(circle, rgba(185,138,62,.9) 0 3.5px, rgba(185,138,62,.3) 5px, transparent 6px),
+    radial-gradient(circle, rgba(255,251,235,.9) 0 2.5px, rgba(255,251,235,.3) 3.5px, transparent 5px);
+  background-size:560px 560px, 780px 780px, 980px 980px;
+  animation:xmasSparks 14s linear infinite}
+@keyframes xmasSparks{
+  0%{background-position:0 0,0 0,0 0}
+  100%{background-position:0 560px,0 780px,0 980px}}
+@media(prefers-reduced-motion:reduce){
+  .xmas-snow::before,.xmas-snow::after{animation:none;top:10%}
+  .xmas-snow{animation:none}}

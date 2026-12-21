@@ -1,0 +1,130 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сборка набора | NICK PERFUMERY</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="new-year.css"><style>
+.slots{display:flex;flex-direction:column;gap:14px;padding:6px 0 10px}
+.slot{border:1px solid var(--line);padding:18px 20px;background:#faf7f1}
+.slot-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.slot-top b{font:normal 20px var(--display);letter-spacing:-.02em}
+.slot-top a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.slot select{width:100%;border:1px solid #d2c7bc;background:transparent;padding:12px;font-size:12px}
+.slot-price{font-size:12px;color:var(--muted);margin-top:8px}
+.slot-price .cart-old{margin-right:8px}
+.summary{margin:26px 0 10px;border-top:1px solid var(--line);padding-top:18px;max-width:520px}
+.summary .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:5px 0}
+.summary .row b{color:var(--ink);font-weight:400}
+.summary .row.total{align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+.summary .row.total span{font-size:14px;color:var(--ink)}
+.summary .row.total b{font:normal 30px var(--display);letter-spacing:-.03em}
+.old-price{text-decoration:line-through;color:#9a938a;margin-right:8px}
+.cancelled-note{color:#8b1d2c}
+.msg{font-size:13px;color:#2e5b2e;min-height:20px;margin:6px 0 0}
+@media(max-width:650px){.slot-top{flex-direction:column;align-items:flex-start;gap:6px}}
+</style></head><body>
+<header class="header shell"><a class="logo-placeholder" href="index.html"><img src="logo.png" alt="Логотип" width="40"></a><nav class="nav" id="mainNav" aria-label="Основное меню"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="sets.html">Наборы</a><a href="reviews.html">Отзывы</a></nav><div class="header-tools"><span class="xmas-tag">❄ С наступающим 2027!</span><button class="tool mobile-menu" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button><button class="tool" id="openCart" aria-label="Открыть корзину"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="counter" id="cartCounter">0</span></button></div></header>
+<main>
+<div class="breadcrumbs shell"><a href="index.html">Главная</a> / <a href="sets.html">Наборы</a> / <span id="crumbName">Сборка набора</span></div>
+<section class="page-head shell"><span class="eyebrow" id="crumb">Набор</span><h1>Соберите свой набор</h1><p>Выберите по одному аромату в каждый слот. Один и тот же аромат нельзя добавить дважды.</p></section>
+<section class="catalog-section shell">
+<div class="slots" id="slots"></div>
+<div class="summary">
+<div class="row"><span>Сумма набора</span><b id="sumFull">—</b></div>
+<div class="row" id="discRow" hidden><span id="discLabel">Скидка за размер набора</span><b id="sumDisc">—</b></div>
+<div class="row total"><span>Итого</span><b id="sumTotal">—</b></div>
+</div>
+<button type="button" class="button add-button" id="addBtn">Добавить набор в корзину <span>↗</span></button>
+<p class="msg" id="msg"></p>
+<p class="subtext" style="margin-top:18px">Скидка набора зависит только от количества отливантов и не зависит от объёма. Если убрать из набора позицию (например, уже в корзине) — скидка набора отменяется до полного состава.</p>
+</section>
+</main>
+<footer class="footer"><div class="shell"><div class="footer-main"><div><h3>Запоминайтесь<br>своим ароматом.</h3><p>Парфюмерия на распив. Просто и красиво.</p></div><div class="footer-links"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="sets.html">Наборы</a><a href="reviews.html">Отзывы</a></div></div><div class="footer-last"><span>© NICK PERFUMERY · Демонстрационный сайт</span><span>Цены и ассортимент носят информационный характер. Не является продажей товаров и услуг.</span><span>Разработка сайта и дизайна: @snezok_444</span></div></div></footer>
+<div class="overlay" id="cartOverlay"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" role="dialog" aria-modal="true" aria-hidden="true"><div class="cart-head"><h2>Ваша корзина</h2><button type="button" class="tool" id="closeCart" aria-label="Закрыть корзину">✕</button></div><div class="cart-list" id="cartContents"></div><div class="cart-foot"><div class="cart-total"><span>Итого</span><strong class="total-price" id="cartTotal">0 BYN</strong></div></div></aside>
+<script src="data.js"></script><script src="site.js"></script><script>
+(function(){
+  const params=new URLSearchParams(location.search);
+  let count=parseInt(params.get('count'),10); if([2,3,4,5].indexOf(count)<0)count=3;
+  let vol=parseInt(params.get('v'),10); if([3,5,10].indexOf(vol)<0)vol=3;
+  const by=function(s){return document.querySelector(s)};
+  const DSC=(typeof SET_DISCOUNTS!=='undefined')?SET_DISCOUNTS:{2:5,3:10,4:15,5:20};
+  const money=(typeof cash==='function')?v=>cash(v):v=>Number(v).toFixed(0)+' BYN';
+  const DISC=DSC[count]||0;
+  const words={2:'двух',3:'трёх',4:'четырёх',5:'пяти'};
+  by('#crumb').textContent='Набор из '+words[count]+' ароматов · '+vol+' мл';
+  by('#crumbName').textContent='Набор из '+words[count]+' ароматов';
+  document.title='Набор из '+words[count]+' ароматов ('+vol+' мл) | NICK PERFUMERY';
+  by('#discLabel').textContent='Скидка за размер ('+count+' отливантов, −'+DISC+'%)';
+
+  const P=(typeof PERFUMES!=='undefined')?PERFUMES:[];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const priceOf=p=>(p.prices&&p.prices[vol])||0;
+  const avail=P.filter(p=>p.prices&&p.prices[vol]&&!p.soldOut);
+
+  // Предзаполняем самыми дешёвыми доступными ароматами
+  const pre=avail.slice().sort((a,b)=>priceOf(a)-priceOf(b)).slice(0,count).map(p=>p.id);
+
+  const slotsEl=by('#slots'),slots=[],prev=[];
+  const options=own=>P.filter(p=>p.prices&&p.prices[vol]).map(p=>{
+    const dis=p.soldOut?' disabled':'';
+    const sel=pre.includes(p.id)?' selected':'';
+    const tag=p.soldOut?' — нет в наличии':'';
+    return '<option value="'+esc(p.id)+'"'+dis+sel+'>'+esc(p.brand+' — '+p.name+' · '+money(priceOf(p)))+tag+'</option>';
+  }).join('');
+
+  for(let i=0;i<count;i++){
+    const row=document.createElement('div');row.className='slot';
+    row.innerHTML='<div class="slot-top"><b>Аромат '+(i+1)+'</b><a id="link'+i+'" href="#" hidden>страница аромата ↗</a></div><select id="sel'+i+'" aria-label="Аромат '+(i+1)+'"></select><p class="slot-price" id="price'+i+'"></p>';
+    slotsEl.appendChild(row);
+    const sel=row.querySelector('select');
+    sel.innerHTML=options('');
+    prev[i]=sel.value;
+    sel.addEventListener('change',function(){
+      const v=sel.value;
+      if(v&&slots.some(s=>s!==sel&&s.value===v)){
+        sel.value=prev[i]||'';
+        by('#msg').textContent='Этот аромат уже есть в наборе — выберите другой.';
+        by('#msg').classList.add('cancelled-note');
+      }else{
+        by('#msg').textContent='';
+        by('#msg').classList.remove('cancelled-note');
+      }
+      prev[i]=sel.value;
+      refresh();
+    });
+    slots.push(sel);
+  }
+
+  const find=id=>P.filter(p=>p.id===id)[0];
+  function refresh(){
+    const chosen=slots.map(s=>s.value);
+    let full=0,ok=true;
+    slots.forEach((s,i)=>{
+      const link=by('#link'+i),pl=by('#price'+i);
+      if(!s.value){ok=false;link.hidden=true;pl.innerHTML='';return}
+      const p=find(s.value);
+      if(!p||!priceOf(p)){ok=false;link.hidden=true;pl.innerHTML='';return}
+      full+=priceOf(p);
+      link.hidden=false;link.href='product.html?id='+encodeURIComponent(p.id);
+      pl.innerHTML=DISC?'<s class="cart-old">'+money(priceOf(p))+'</s>'+money(Math.round(priceOf(p)*(100-DISC)/100))+' со скидкой набора':money(priceOf(p));
+    });
+    const fin=DISC?Math.round(full*(100-DISC)/100):full;
+    by('#sumFull').textContent=ok?money(full):'—';
+    by('#discRow').hidden=!(ok&&DISC);
+    by('#sumDisc').textContent=ok&&DISC?'−'+money(full-fin):'—';
+    by('#sumTotal').textContent=ok?money(fin):'—';
+    by('#addBtn').disabled=!ok||full<=0;
+  }
+
+  by('#addBtn').addEventListener('click',function(){
+    if(by('#addBtn').disabled)return;
+    const gid='s'+Date.now();
+    const cart=getCart();
+    slots.forEach(s=>{
+      const p=find(s.value);
+      if(p)cart.push({id:p.id,size:String(vol),qty:1,set:{gid:gid,count:count}});
+    });
+    saveCart(cart);
+    if(typeof setDrawer==='function')setDrawer(true);
+    by('#msg').classList.remove('cancelled-note');
+    by('#msg').textContent='Набор добавлен в корзину со скидкой '+DISC+'%.';
+  });
+
+  refresh();
+})();
+</script><div class="xmas-snow" aria-hidden="true"></div></body></html>
