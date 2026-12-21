@@ -23,7 +23,7 @@ const CAROUSEL_PAUSE = 4000; // мс между сменами слайдов
 // Перечислите здесь id ароматов из data.js в нужном порядке —
 // они и появятся в секции «Ароматы, которые вдохновляют».
 // Пустой список — на главной снова будут первые три аромата каталога.
-const FEATURED = ['NP-738', 'NP-149', 'NP-236', 'NP-130', 'NP-790'];
+const FEATURED = ['NP-405', 'NP-738', 'NP-149', 'NP-236', 'NP-130', 'NP-790'];
 
 const by = (selector, scope=document) => scope.querySelector(selector);
 const all = (selector, scope=document) => [...scope.querySelectorAll(selector)];
